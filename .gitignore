@@ -1,0 +1,2 @@
+# Internal documents. The repository root is the web root, so keep them out.
+*.docx
