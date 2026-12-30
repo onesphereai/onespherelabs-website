@@ -1,0 +1,15 @@
+/* OneSphere Labs component styles (from the kit's 05-developer/brand.css). Values come from tokens.css. */
+.osl-page { font-family: var(--font-sans); font-synthesis: none; color: var(--osl-text); background: var(--osl-background); line-height: 1.6; }
+.osl-page h1, .osl-page h2, .osl-page h3 { font-weight: 600; letter-spacing: -0.025em; }
+.osl-page a { color: var(--osl-link); text-underline-offset: .2em; }
+.osl-page :focus-visible { outline: 3px solid var(--osl-focus); outline-offset: 3px; }
+
+.osl-button { font: 600 1rem/1.25 var(--font-sans); color: var(--osl-charcoal); background: var(--osl-teal); border: 0; border-radius: var(--osl-radius); padding: 14px 22px; cursor: pointer; }
+.osl-button:hover { background: var(--osl-teal-hover); }
+.osl-button:focus-visible { outline: 3px solid var(--osl-focus); outline-offset: 3px; }
+.osl-button--deep { color: var(--osl-white); background: var(--osl-deep-teal); }
+.osl-button--deep:hover { background: var(--osl-deep-teal); }
+
+.osl-logo { display: block; width: 240px; max-width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) { .osl-page * { scroll-behavior: auto; transition: none; } }
