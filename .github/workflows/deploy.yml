@@ -1,0 +1,42 @@
+name: Deploy website
+
+# Runs only when someone starts it from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Show what would change without deploying
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-website
+
+env:
+  AWS_REGION: ap-southeast-2
+  S3_BUCKET: onespherelabs-website-prod
+  CLOUDFRONT_DISTRIBUTION_ID: E2399YECC1V2JZ
+
+jobs:
+  deploy:
+    # The AWS role only trusts the main branch.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::506194020427:role/onespherelabs-website-deploy
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy
+        run: scripts/deploy.sh ${{ inputs.preview && '--preview' || '' }}
