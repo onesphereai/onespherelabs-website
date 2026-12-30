@@ -23,11 +23,13 @@ ul, ol { list-style: none; }
 
 .osl-page .osl-button { display: inline-block; color: var(--osl-white); background: var(--osl-deep-teal); text-decoration: none; }
 .osl-page .osl-button:hover { background: var(--osl-navy); }
+.osl-page .osl-button--outline { padding: 12px 20px; border: 2px solid var(--osl-deep-teal); color: var(--osl-deep-teal); background: transparent; }
+.osl-page .osl-button--outline:hover { color: var(--osl-white); background: var(--osl-deep-teal); }
 .osl-page [data-theme="dark"] .osl-button { color: var(--osl-charcoal); background: var(--osl-teal); }
 .osl-page [data-theme="dark"] .osl-button:hover { background: var(--osl-teal-hover); }
 .osl-page .osl-button:disabled { cursor: default; color: var(--osl-charcoal); background: var(--osl-line); }
 .arrow { flex: none; display: inline-block; }
-.text-link .arrow { margin-left: var(--osl-space-1); }
+.text-link .arrow, .osl-button .arrow { margin-left: var(--osl-space-2); }
 .text-link { font-weight: 600; padding-block: var(--osl-space-3); }
 
 .skip { position: absolute; left: var(--osl-space-4); top: -100px; z-index: 20; padding: var(--osl-space-3) var(--osl-space-4); background: var(--osl-white); }
@@ -70,8 +72,13 @@ ul, ol { list-style: none; }
 .work__card h3 a { display: flex; align-items: center; justify-content: space-between; color: var(--osl-navy); text-decoration: none; }
 .work__card h3 a::after { content: ""; position: absolute; inset: 0; }
 .work__card h3 a:hover { color: var(--osl-link); }
-.work__card h3 .arrow { width: 20px; height: 20px; }
-.work__card p { margin-top: var(--osl-space-1); color: var(--osl-muted); }
+.work__go { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--osl-deep-teal); background: var(--osl-pale-teal); transition: background .15s, color .15s; }
+.work__go .arrow { width: 18px; height: 18px; }
+.work__card h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.work__card h3 a:hover .work__go { color: var(--osl-white); background: var(--osl-deep-teal); }
+.work__card h3 a:focus-visible { outline: none; }
+.work__card h3 a:focus-visible::after { outline: 3px solid var(--osl-focus); outline-offset: 6px; }
+.work__card p { margin-top: var(--osl-space-1); font-size: 18px; line-height: 1.5; }
 
 /* Consulting, over the waterfall */
 .flow { background: var(--osl-navy) url("../img/waterfall.webp") no-repeat right bottom / auto 420px; color: var(--osl-text); padding-block: var(--osl-space-16) 452px; }
@@ -90,6 +97,9 @@ ul, ol { list-style: none; }
 /* Facts */
 .facts { display: grid; gap: var(--osl-space-8) var(--osl-space-12); }
 .facts h3 { margin-bottom: var(--osl-space-3); }
+.facts__icon { display: block; margin-left: -10px; color: var(--osl-deep-teal); margin-bottom: var(--osl-space-4); }
+.facts--claims h3 { font-size: 30px; line-height: 1.2; }
+.facts--claims p { font-size: 18px; max-width: 38ch; }
 .section--navy .facts h3 { color: var(--osl-teal); }
 
 /* Product pages */
@@ -138,7 +148,9 @@ ul, ol { list-style: none; }
 .footer li a:hover, .footer__grid p a:hover { color: var(--osl-link); text-decoration: underline; }
 .footer__tagline span { color: var(--osl-teal); }
 .footer__tagline { font-weight: 600; margin-bottom: var(--osl-space-2); }
-.footer__legal { margin-top: var(--osl-space-12); font-size: 14px; }
+.footer li a, .footer__grid p { font-size: 18px; }
+.footer h2 { font-size: 18px; }
+.footer__legal { margin-top: var(--osl-space-12); font-size: 16px; }
 
 @media (min-width: 640px) {
   .work { grid-template-columns: 1fr 1fr; }
